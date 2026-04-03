@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Launier Family Server</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
+        url('niagara.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #2c3e50;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      opacity: 0;
+      animation: fadeIn 1s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .title {
+      margin-bottom: 2rem;
+      text-align: center;
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #000000, #111, #000000);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.3);
+    }
+
+    .title::after {
+      content: "";
+      display: block;
+      margin: 0.5rem auto 0;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(to right, #000000, #666666, #000000);
+      border-radius: 2px;
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      max-width: 900px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .photo-section {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .categories-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      width: 100%;
+    }
+
+    .family-photo {
+      width: 45%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .family-photo:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    .services-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    .service-category {
+      background: rgba(59, 130, 246, 0.2);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .service-category:hover {
+      transform: translateY(-3px);
+      background: rgba(59, 130, 246, 0.3);
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .category-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0f1419;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .category-icon {
+      font-size: 1.5rem;
+    }
+
+    .service-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .service-link {
+      text-decoration: none;
+      color: #0077cc;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #e6f3ff, #d1e7ff);
+      border: 1px solid rgba(0, 119, 204, 0.2);
+      transition: all 0.3s ease;
+      display: block;
+      text-align: center;
+    }
+
+    .service-link:hover,
+    .service-link:focus {
+      color: #004a80;
+      background: linear-gradient(135deg, #b3d9ff, #99ccff);
+      border-color: rgba(0, 74, 128, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 119, 204, 0.3);
+      outline: none;
+    }
+
+    .quick-access {
+      grid-column: 1 / -1;
+      margin-top: 1rem;
+      background: rgba(59, 130, 246, 0.15);
+    }
+
+    .quick-access:hover {
+      background: rgba(59, 130, 246, 0.25);
+    }
+
+    .quick-access .service-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .quick-access .service-link {
+      background: linear-gradient(135deg, #fff3e6, #ffe6cc);
+      color: #cc6600;
+      border-color: rgba(204, 102, 0, 0.2);
+      font-weight: 700;
+    }
+
+    .quick-access .service-link:hover {
+      background: linear-gradient(135deg, #ffcc99, #ffb366);
+      color: #994d00;
+      border-color: rgba(153, 77, 0, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .categories-row {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .main-content {
+        gap: 2rem;
+        padding: 0 1rem;
+      }
+      
+      .title {
+        font-size: 2.2rem;
+      }
+      
+      .service-category {
+        padding: 1.2rem;
+      }
+      
+      .quick-access .service-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 1rem;
+      }
+      
+      .title {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+      }
+      
+      .service-category {
+        padding: 1rem;
+      }
+      
+      .category-title {
+        font-size: 1.1rem;
+      }
+      
+      .service-link {
+        font-size: 1rem;
+        padding: 0.7rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="title">Launier Central</h1>
+  
+  <div class="main-content">
+    <div class="photo-section">
+      <img src="familyphoto.png" alt="Launier Family at Statue of Liberty" class="family-photo" />
+    </div>
+    
+    <div class="categories-row">
+      <div class="service-category">
+        <div class="category-title">
+          <span class="category-icon">🎬</span>
+          Entertainment
+        </div>
+        <div class="service-links">
+          <a href="http://jellyfin.launierfamily.com" target="_blank" rel="noopener" class="service-link">Movies & Shows</a>
+          <a href="http://requests.launierfamily.com" target="_blank" rel="noopener" class="service-link">Movie & Show Requests</a>
+          <a href="http://ebookrequests.launierfamily.com" target="_blank" rel="noopener" class="service-link">eBook Requests</a>
+        </div>
+      </div>
+
+      <div class="service-category">
+        <div class="category-title">
+          <span class="category-icon">🏛️</span>
+          Library
+        </div>
+        <div class="service-links">
+          <a href="http://audiobooks.launierfamily.com" target="_blank" rel="noopener" class="service-link">Audio Books</a>
+          <a href="http://comics.launierfamily.com" target="_blank" rel="noopener" class="service-link">Comic Books</a>
+          <a href="http://ebooks.launierfamily.com" target="_blank" rel="noopener" class="service-link">eBooks</a>
+          <a href="http://photos.launierfamily.com" target="_blank" rel="noopener" class="service-link">Family Pictures</a>
+        </div>
+      </div>
+
+      <div class="service-category quick-access">
+        <div class="category-title">
+          <span class="category-icon">⚡</span>
+          Utilities
+        </div>
+        <div class="service-links">
+          <a href="/helper" target="_blank" rel="noopener" class="service-link">Local Assistant</a>
+          <a href="https://kasm.launierfamily.com/#/cast/123" target="_blank" rel="noopener" class="service-link">Browser</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

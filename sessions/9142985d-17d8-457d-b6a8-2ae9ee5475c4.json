@@ -1,0 +1,408 @@
+{
+  "id": "9142985d-17d8-457d-b6a8-2ae9ee5475c4",
+  "title": "Reviews",
+  "messages": [
+    {
+      "role": "user",
+      "content": "whats another way to say: Kevin is building his ability"
+    },
+    {
+      "role": "assistant",
+      "content": "Here are a few alternatives:\n\n- Kevin is developing his ability  \n- Kevin is steadily improving his ability  \n- Kevin is continuing to grow his ability  \n- Kevin is strengthening his ability  \n- Kevin is gaining skill and confidence"
+    },
+    {
+      "role": "user",
+      "content": "ok, here is Trace's communicates effectivley. give me something similar for a meets expectations for Kevin\nTrace meets company expectations for clear and effective communication. He provides straightforward, easy to understand updates in the field and includes the necessary details in most of his emails, particularly when documenting plant replacements and completed work. Continued attention to consistency and detail in written updates will help further strengthen his communication going forward."
+    },
+    {
+      "role": "assistant",
+      "content": "Kevin meets company expectations for clear and effective communication. He provides direct, easy‑to‑understand updates in the field and generally includes the necessary details in his emails, particularly when documenting plant replacements and completed work. Ongoing attention to consistency and completeness in written updates will help further strengthen his communication going forward."
+    },
+    {
+      "role": "user",
+      "content": "Here is a meets expectation from trace. give me something similar for kevin. allthough he is not as much of a team player. he barley meets expectations in this area.\n\nTrace works well with leadership, coworkers, and other departments to help ensure customer impacting issues are addressed in a timely manner. He is well liked and approachable, and he contributes to a positive team atmosphere through his professional and respectful interactions. Trace is willing to assist others when asked, and his cooperative attitude supports effective day to day teamwork."
+    },
+    {
+      "role": "assistant",
+      "content": "Kevin maintains professional working relationships with leadership, coworkers, and other departments to help address customer‑impacting issues. He is generally courteous in his interactions and is able to work alongside others when needed. Kevin will occasionally assist teammates when asked, though he is less likely to seek out opportunities to support others. Continued focus on engagement, communication, and collaboration with the team will be important for strengthening his performance in this area."
+    },
+    {
+      "role": "user",
+      "content": "Kevin also worked on net evo project similar to trace. give me something similar for Kevin\n\nTrace meets expectations in demonstrating resilience and flexibility in his day to day work and has handled the demands of the Network Evolution project particularly well. He has adapted to shifting priorities and new processes associated with upgrading the plant, while maintaining focus on his assigned tasks. Overall, he can adapt to unexpected situations with support and has shown solid resilience in managing the pace and challenges of Net Evo throughout 2025."
+    },
+    {
+      "role": "assistant",
+      "content": "Kevin meets expectations in demonstrating resilience and flexibility in his day‑to‑day work and has supported the Network Evolution project effectively. He has adjusted to shifting priorities, changing work locations, and new processes associated with upgrading the plant while staying focused on his assigned tasks. Overall, he can adapt to unexpected situations with some support and has shown adequate resilience in managing the pace and demands of Net Evo throughout 2025."
+    },
+    {
+      "role": "user",
+      "content": "I need somthing similar to this example Josh. Josh doesnt have the fiber experience that Alex has. he still meets expectations and is a very strong and experienced tech but lacks in fiber knowledge.\n\nDescription: Demonstrates a solid understanding of the expectations of their job as well as the related processes and technology tools.\n\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Alex has demonstrated a solid understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. Alex effectively identifies root causes of outages and plant impairments using established troubleshooting steps and ensuring problems are resolved within expected timeframes. Alex has demonstrated a proficiency with fiber splicing, online tools, adherence to TQA standards, and consistently meets expected performance goals."
+    },
+    {
+      "role": "assistant",
+      "content": "Job knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Josh has demonstrated a strong understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He effectively identifies root causes of outages and plant impairments by following established troubleshooting steps and generally resolves problems within expected timeframes. Josh consistently demonstrates solid performance with HFC plant, test equipment, online tools, and adherence to TQA standards. While his fiber experience is not as extensive as some peers, he still meets expectations overall in job knowledge, and continued exposure to fiber work will help further strengthen his skill set in this area."
+    },
+    {
+      "role": "user",
+      "content": "ok, i need to state, the fiber experience isnt his fault. we do nto get a lot of fiber work so it is on me to get him teamed up with a fiber tech whent he opportunity presents itself. can you re-write and state somethingn lke. we will work to get him this opportunity for next year?"
+    },
+    {
+      "role": "assistant",
+      "content": "Job knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Josh has demonstrated a strong understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He effectively identifies root causes of outages and plant impairments by following established troubleshooting steps and generally resolves problems within expected timeframes. Josh consistently demonstrates solid performance with HFC plant, test equipment, online tools, and adherence to TQA standards.\n\nWhile his hands‑on fiber experience is not as extensive as some peers, this is largely due to the limited amount of fiber work available in our area rather than any gap in his effort or capability. He still meets overall job knowledge expectations, and we will work to pair him with a dedicated fiber technician whenever opportunities arise in 2026 to further strengthen his skills in this area."
+    },
+    {
+      "role": "user",
+      "content": "doesnt sound quite right. here is what i wrote for him last year:\n\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. You have demonstrated a solid understanding of our HFC network and the tools necessary for effective troubleshooting. Your proficiency with online tools and adherence to TQA standards have been commendable, consistently exceeding company expectations. In 2025, we will aim to provide you with additional opportunities to gain hands-on experience with fiber optics to further enhance your skill set."
+    },
+    {
+      "role": "assistant",
+      "content": "Here’s a version that keeps the same spirit as last year, makes it clear the fiber gap isn’t on him, and looks forward to next year:\n\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Josh has demonstrated a solid understanding of our HFC network and the tools necessary for effective troubleshooting. His proficiency with online tools, test equipment, and adherence to TQA standards meets expectations and supports reliable field performance.\n\nJosh’s hands‑on exposure to fiber has been limited this year due to the amount of fiber work available, not due to any lack of effort or interest on his part. He continues to meet overall job knowledge expectations, and in 2026 we will work to provide additional opportunities for him to partner with experienced fiber technicians and gain more practical fiber experience to further round out his skill set."
+    },
+    {
+      "role": "user",
+      "content": "no, keep the original version you gave me but change the last part to incorporate the spirit of last year"
+    },
+    {
+      "role": "assistant",
+      "content": "Job knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Josh has demonstrated a strong understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He effectively identifies root causes of outages and plant impairments by following established troubleshooting steps and generally resolves problems within expected timeframes. Josh consistently demonstrates solid performance with HFC plant, test equipment, online tools, and adherence to TQA standards.\n\nWhile his hands‑on fiber experience is not as extensive as some peers, this is largely due to the limited amount of fiber work available rather than any gap in his effort or capability. He still meets overall job knowledge expectations, and in 2026 we will work to provide additional opportunities for him to gain more practical fiber experience—ideally by partnering with experienced fiber technicians—so he can further enhance and round out his skill set in this area."
+    },
+    {
+      "role": "user",
+      "content": "i dont want to mention peers. this is his review. not comparing him to others."
+    },
+    {
+      "role": "assistant",
+      "content": "Job knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Josh has demonstrated a strong understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He effectively identifies root causes of outages and plant impairments by following established troubleshooting steps and generally resolves problems within expected timeframes. Josh consistently demonstrates solid performance with HFC plant, test equipment, online tools, and adherence to TQA standards.\n\nHands‑on fiber experience has been limited this year due to the amount of fiber work available, rather than any gap in Josh’s effort or capability. He still meets overall job knowledge expectations, and in 2026 we will work to provide additional opportunities for him to gain more practical fiber experience—ideally by partnering with experienced fiber technicians—to further enhance and round out his skill set in this area."
+    },
+    {
+      "role": "user",
+      "content": "hwo is this? Hands on fiber experience has been limited this year due to the amount of fiber work available, rather than any gap in Josh’s effort or capability. Even with the lack in fiber knowledge, Josh meets the job knowledge expectations and in 2026 and we will work to provide additional opportunities for him to gain more practical fiber experience."
+    },
+    {
+      "role": "assistant",
+      "content": "This is very close. Here’s a lightly cleaned‑up version with smoother wording and no repetition:\n\n“Hands‑on fiber experience has been limited this year due to the amount of fiber work available, rather than any gap in Josh’s effort or capability. Even with this limited fiber exposure, Josh meets job knowledge expectations, and in 2026 we will work to provide additional opportunities for him to gain more practical fiber experience.”"
+    },
+    {
+      "role": "user",
+      "content": "her eis a exceeds expectations example. i need one for Josh that doesnt meet expectations. for two years in a row he took more vacation days than he had to use and i had to not pay him for those days he over used.\n\nDescription: Looks ahead to establish a framework for upcoming projects and initiatives so they are accomplished with speed and precision.\n\nAlex effectively prioritizes work based on urgency and impact to the plant and our customers. Alex works independently without supervision and makes sound decisions, knowing when to escalate issues and request support when required. Alex plans ahead for work by organizing tools, materials, and information in advance, which frequently enables jobs to be completed on the first visit. This proactive approach minimizes repeat work, reduces downtime, and promotes efficient, high quality service to our customers."
+    },
+    {
+      "role": "assistant",
+      "content": "Description: Looks ahead to establish a framework for upcoming projects and initiatives so they are accomplished with speed and precision.\n\nJosh shows some ability to prioritize work based on urgency and impact to the plant and our customers, but his overall planning and foresight do not yet meet expectations. While he can work independently on most day‑to‑day tasks, gaps in planning ahead have led to issues with scheduling and time management. For the past two years, Josh has taken more vacation days than he had available, resulting in unpaid time off and added complexity to staffing and workload coverage.\n\nGoing forward, Josh needs to be more deliberate in planning his time off, keeping track of available PTO, and coordinating in advance with leadership to ensure coverage and avoid overuse. Improving his overall planning habits—both in the field and with his schedule—will be essential to meeting expectations in this area next year."
+    },
+    {
+      "role": "user",
+      "content": "here is one for communicates effectivley. i need similar for Josh\n\nDave consistently meets company expectations for clear and effective communication. He provides thorough, easy‑to‑understand updates and reliably includes all required details in his emails, particularly when documenting plant replacements and completed work."
+    },
+    {
+      "role": "assistant",
+      "content": "Josh generally meets company expectations for clear and effective communication. He provides straightforward, easy‑to‑understand updates from the field and usually includes the key details needed in his emails, especially when documenting plant replacements and completed work. Continued focus on adding complete information and maintaining consistency in written updates will help further strengthen his communication going forward."
+    },
+    {
+      "role": "user",
+      "content": "I need something similar for Josh. both him and dave are excellent tema mates and exceed expectations. Josh will drive anywhere to pick up work and help a team  mate.\n\nDave consistently demonstrates strong collaboration with leadership, co workers, and other departments to ensure customer impacting issues are addressed efficiently. He is well liked and approachable and actively contributes to a positive team atmosphere. Dave is quick to offer help when others need it, and his cooperative attitude positively impacts team performance."
+    },
+    {
+      "role": "assistant",
+      "content": "Josh consistently demonstrates strong collaboration with leadership, coworkers, and other departments to ensure customer‑impacting issues are addressed efficiently. He is well liked and approachable and actively contributes to a positive team atmosphere. Josh regularly goes out of his way to support others, including driving to distant locations to pick up work or assist a teammate when needed. His willingness to step up and his cooperative attitude clearly exceed expectations and have a positive impact on overall team performance."
+    },
+    {
+      "role": "user",
+      "content": "Give me somethign similar for Josh. both him and alex exceed expectations.\nDescription: Understands that things move and change quickly and adapts to a fluid work environment.\n\nAlex demonstrates resilience and flexibility in daily operations, adjusting effectively to shifting priorities. Alex handles routine pressure without losing focus and accepts constructive feedback. Overall, Alex shows an ability to adapt to unforeseen challenges while keeping focused on resolution of the problem. Alex will work overtime when pushed but struggles to do so voluntarily"
+    },
+    {
+      "role": "assistant",
+      "content": "Description: Understands that things move and change quickly and adapts to a fluid work environment.\n\nJosh consistently demonstrates strong resilience and flexibility in daily operations, adjusting effectively to shifting priorities, changing work locations, and unexpected issues. He handles routine pressure without losing focus and is receptive to constructive feedback. Josh regularly volunteers to take on additional work, including driving long distances or adjusting his schedule to support the team and our customers. Overall, he adapts well to unforeseen challenges while staying focused on resolving problems, clearly exceeding expectations in this area."
+    },
+    {
+      "role": "user",
+      "content": "i need something similar to Alex. Alex is more experience but Matt puts in the effor tto learn and has improved a lot since last year. he isnt as skilled in fiber but he has been taking every opportunity to learn and can do minor splicing jobs.\n\nDescription: Demonstrates a solid understanding of the expectations of their job as well as the related processes and technology tools.\n\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Alex has demonstrated a solid understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. Alex effectively identifies root causes of outages and plant impairments using established troubleshooting steps and ensuring problems are resolved within expected timeframes. Alex has demonstrated a proficiency with fiber splicing, online tools, adherence to TQA standards, and consistently meets expected performance goals."
+    },
+    {
+      "role": "assistant",
+      "content": "Description: Demonstrates a solid understanding of the expectations of their job as well as the related processes and technology tools.\n\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Matt has demonstrated a growing understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He is increasingly effective at identifying root causes of outages and plant impairments by following established troubleshooting steps and is resolving issues more efficiently than in prior years.\n\nMatt has shown clear improvement since last year, especially in his use of online tools, test equipment, and adherence to TQA standards. While he is not yet as experienced with fiber, he actively takes every opportunity to learn and is able to handle minor splicing jobs with appropriate guidance. His continued effort to build fiber skills, combined with his steady progress in core maintenance responsibilities, supports a positive trajectory in overall job knowledge."
+    },
+    {
+      "role": "user",
+      "content": "i dont like using trajectory. can you reword that sentence"
+    },
+    {
+      "role": "assistant",
+      "content": "Sure. Here’s that last sentence reworded without “trajectory”:\n\n“His continued effort to build fiber skills, combined with his steady progress in core maintenance responsibilities, shows strong growth in his overall job knowledge.”"
+    },
+    {
+      "role": "user",
+      "content": "give me somthing similar for Josh. \n\nDescription: Looks ahead to establish a framework for upcoming projects and initiatives so they are accomplished with speed and precision.\nDave generally prioritizes work appropriately based on urgency and impact to the plant and our customers. He can adjust his plans when unexpected issues arise and, with occasional guidance, re‑prioritizes tasks to keep work moving. Dave can work independently on most routine tasks and makes reasonable decisions about when to escalate issues or request support, though there are still opportunities to further strengthen his confidence and consistency in this area."
+    },
+    {
+      "role": "assistant",
+      "content": "Description: Looks ahead to establish a framework for upcoming projects and initiatives so they are accomplished with speed and precision.\n\nJosh generally prioritizes work appropriately based on urgency and impact to the plant and our customers. He is able to adjust his plans when unexpected issues arise and, with occasional guidance, re‑prioritizes tasks to keep work moving. Josh can work independently on most routine tasks and typically makes reasonable decisions about when to escalate issues or request support. There is still room to further build consistency and confidence in his planning and prioritization so that work is completed as efficiently as possible."
+    },
+    {
+      "role": "user",
+      "content": "This is good but josh is much stronger in this category. not quite exceeds but strong as it gets for a meets"
+    },
+    {
+      "role": "assistant",
+      "content": "Description: Looks ahead to establish a framework for upcoming projects and initiatives so they are accomplished with speed and precision.\n\nJosh consistently prioritizes work well based on urgency and impact to the plant and our customers. He plans his day effectively, organizes tools and materials in advance, and adjusts his plans when unexpected issues arise to keep work moving with minimal disruption. Josh works independently on nearly all routine and many complex tasks, and he makes sound decisions about when to escalate issues or request support. Overall, he demonstrates a strong level of planning and foresight that solidly meets expectations and is close to the threshold of exceeding them."
+    },
+    {
+      "role": "user",
+      "content": "woops, this is for MAtt not Josh"
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, here’s a version tailored for Matt at the “strong meets” level:\n\nDescription: Looks ahead to establish a framework for upcoming projects and initiatives so they are accomplished with speed and precision.\n\nMatt consistently prioritizes work appropriately based on urgency and impact to the plant and our customers. He plans his day effectively, usually organizing tools and materials in advance so jobs can be completed efficiently. When unexpected issues arise, Matt adjusts his plans and re‑prioritizes tasks to keep work moving with minimal disruption. He can work independently on most routine tasks and many more complex ones, and generally makes good decisions about when to escalate issues or request support. Overall, he demonstrates a strong level of planning and foresight that fully meets expectations and is approaching an exceeds level in this area."
+    },
+    {
+      "role": "user",
+      "content": "he still needs some support. so make this sound a little weaker:\nMatt works independently on nearly all routine and many complex tasks, and he makes sound decisions about when to escalate issues or request support."
+    },
+    {
+      "role": "assistant",
+      "content": "Matt works independently on most routine tasks and some complex ones, and he usually makes appropriate decisions about when to escalate issues or request support, though he still benefits from occasional guidance in this area."
+    },
+    {
+      "role": "user",
+      "content": "I need somthing similar for Matt for meets expectations:\n\nDave consistently meets company expectations for clear and effective communication. He provides thorough, easy‑to‑understand updates and reliably includes all required details in his emails, particularly when documenting plant replacements and completed work."
+    },
+    {
+      "role": "assistant",
+      "content": "Matt meets company expectations for clear and effective communication. He provides straightforward, easy‑to‑understand updates from the field and generally includes the necessary details in his emails, particularly when documenting plant replacements and completed work. Continued attention to ensuring all required information is consistently included will help maintain and further strengthen his communication going forward."
+    },
+    {
+      "role": "user",
+      "content": "Matt also exceeds in \"Works Together\" i need something ismilar to this example for MAtt\nDave consistently demonstrates strong collaboration with leadership, co workers, and other departments to ensure customer impacting issues are addressed efficiently. He is well liked and approachable and actively contributes to a positive team atmosphere. Dave is quick to offer help when others need it, and his cooperative attitude positively impacts team performance."
+    },
+    {
+      "role": "assistant",
+      "content": "Matt consistently demonstrates strong collaboration with leadership, coworkers, and other departments to ensure customer‑impacting issues are addressed efficiently. He is well liked, approachable, and actively contributes to a positive team atmosphere. Matt is quick to offer help when others need it—whether that means taking on extra work, sharing knowledge, or adjusting his plans to support a teammate—and his cooperative attitude clearly exceeds expectations and positively impacts overall team performance."
+    },
+    {
+      "role": "user",
+      "content": "get rid of those dashes.. can you make that a normal sentence. i dont use that when i write"
+    },
+    {
+      "role": "assistant",
+      "content": "Matt consistently demonstrates strong collaboration with leadership, coworkers, and other departments to ensure customer‑impacting issues are addressed efficiently. He is well liked, approachable, and actively contributes to a positive team atmosphere. Matt is quick to offer help when others need it, whether that means taking on extra work, sharing knowledge, or adjusting his plans to support a teammate, and his cooperative attitude clearly exceeds expectations and positively impacts overall team performance."
+    },
+    {
+      "role": "user",
+      "content": "i need a similar one for matt. they both exceed expectations. MAtt is always driving to other zones to help pick up work. \n\nAlex demonstrates resilience and flexibility in daily operations, adjusting effectively to shifting priorities. Alex handles routine pressure without losing focus and accepts constructive feedback. Overall, Alex shows an ability to adapt to unforeseen challenges while keeping focused on resolution of the problem. Alex will work overtime when pushed but struggles to do so voluntarily."
+    },
+    {
+      "role": "assistant",
+      "content": "Matt demonstrates strong resilience and flexibility in daily operations, adjusting effectively to shifting priorities, changing locations, and unexpected issues. He handles routine pressure without losing focus and is receptive to constructive feedback. Matt regularly volunteers to help by driving to other zones to pick up work and support teammates, often adjusting his schedule to meet customer and business needs. Overall, he adapts well to unforeseen challenges while staying focused on resolving problems and clearly exceeds expectations in this area."
+    },
+    {
+      "role": "user",
+      "content": "i need similar for Jontrell. both have similar meets expectations for Job knowledge\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment and the HFC network. Dave demonstrates a foundational understanding of the maintenance technician role and can complete most troubleshooting tasks with guidance and use of established procedures. He can restore service and address plant issues, though he may require additional time or support to identify the root cause, especially in more complex situations."
+    },
+    {
+      "role": "assistant",
+      "content": "Description: Demonstrates a solid understanding of the expectations of their job as well as the related processes and technology tools.\n\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment and the HFC network. Jontrell demonstrates a foundational understanding of the maintenance technician role and can complete most troubleshooting tasks with guidance and use of established procedures. He can restore service and address plant issues, though he may require additional time or support to identify the root cause, particularly in more complex situations."
+    },
+    {
+      "role": "user",
+      "content": "lets do this again. her eis an example from Josh. Jontrell is similar but dont mention the fiber experience.\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Josh has demonstrated a strong understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He effectively identifies root causes of outages and plant impairments by following established troubleshooting steps and generally resolves problems within expected timeframes. Josh consistently demonstrates solid performance with HFC plant, test equipment, online tools, and adherence to TQA standards. Hands on fiber experience has been limited this year due to the amount of fiber work available, rather than any gap in Josh’s effort or capability. Even with this limited fiber exposure, Josh meets job knowledge expectations, and in 2026 we will work to provide additional opportunities for him to gain more practical fiber experience."
+    },
+    {
+      "role": "assistant",
+      "content": "Description: Demonstrates a solid understanding of the expectations of their job as well as the related processes and technology tools.\n\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Jontrell has demonstrated a strong understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He effectively identifies root causes of outages and plant impairments by following established troubleshooting steps and generally resolves problems within expected timeframes. Jontrell consistently demonstrates solid performance with HFC plant, test equipment, online tools, and adherence to TQA standards, and he meets job knowledge expectations for his role."
+    },
+    {
+      "role": "user",
+      "content": "I need somthign similar to this example fro Jontrell:\nDescription: Looks ahead to establish a framework for upcoming projects and initiatives so they are accomplished with speed and precision.\nDave generally prioritizes work appropriately based on urgency and impact to the plant and our customers. He can adjust his plans when unexpected issues arise and, with occasional guidance, re‑prioritizes tasks to keep work moving. Dave can work independently on most routine tasks and makes reasonable decisions about when to escalate issues or request support, though there are still opportunities to further strengthen his confidence and consistency in this area."
+    },
+    {
+      "role": "assistant",
+      "content": "Description: Looks ahead to establish a framework for upcoming projects and initiatives so they are accomplished with speed and precision.\n\nJontrell generally prioritizes work appropriately based on urgency and impact to the plant and our customers. He can adjust his plans when unexpected issues arise and, with occasional guidance, re‑prioritizes tasks to keep work moving. Jontrell can work independently on most routine tasks and makes reasonable decisions about when to escalate issues or request support, though there are still opportunities to further strengthen his confidence and consistency in this area."
+    },
+    {
+      "role": "user",
+      "content": "make it sound a tad stronger"
+    },
+    {
+      "role": "assistant",
+      "content": "Description: Looks ahead to establish a framework for upcoming projects and initiatives so they are accomplished with speed and precision.\n\nJontrell typically prioritizes work well based on urgency and impact to the plant and our customers. He adjusts his plans when unexpected issues arise and, with occasional guidance, re‑prioritizes tasks to keep work moving efficiently. Jontrell works independently on most routine tasks and many non‑routine ones, and generally makes sound decisions about when to escalate issues or request support, though there is still some room to further strengthen his confidence and consistency in this area."
+    },
+    {
+      "role": "user",
+      "content": "here is an example of exceeds expectations. i need somthing for Jontrell that meets expectation\n\nDescription: Understands that things move and change quickly and adapts to a fluid work environment.\n\nAlex demonstrates resilience and flexibility in daily operations, adjusting effectively to shifting priorities. Alex handles routine pressure without losing focus and accepts constructive feedback. Overall, Alex shows an ability to adapt to unforeseen challenges while keeping focused on resolution of the problem. Alex will work overtime when pushed but struggles to do so voluntarily."
+    },
+    {
+      "role": "assistant",
+      "content": "Description: Understands that things move and change quickly and adapts to a fluid work environment.\n\nJontrell demonstrates adequate resilience and flexibility in daily operations and can adjust to shifting priorities with some guidance. He generally handles routine pressure without losing focus and is receptive to constructive feedback. Overall, Jontrell is able to adapt to unforeseen challenges and remain focused on resolving problems, though there is still room to become more proactive and confident when dealing with rapid changes or unexpected issues."
+    },
+    {
+      "role": "user",
+      "content": "give me somthing similar for Kenny without mentioning fiber. both meet expectations:\n\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Josh has demonstrated a strong understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He effectively identifies root causes of outages and plant impairments by following established troubleshooting steps and generally resolves problems within expected timeframes. Josh consistently demonstrates solid performance with HFC plant, test equipment, online tools, and adherence to TQA standards. Hands on fiber experience has been limited this year due to the amount of fiber work available, rather than any gap in Josh’s effort or capability. Even with this limited fiber exposure, Josh meets job knowledge expectations, and in 2026 we will work to provide additional opportunities for him to gain more practical fiber experience."
+    },
+    {
+      "role": "assistant",
+      "content": "Description: Demonstrates a solid understanding of the expectations of their job as well as the related processes and technology tools.\n\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment and the HFC network. Kenny has demonstrated a solid understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He is generally effective at identifying root causes of outages and plant impairments by following established troubleshooting steps and typically resolves problems within expected timeframes. Kenny consistently shows reliable performance with HFC plant, test equipment, online tools, and adherence to TQA standards, and he meets job knowledge expectations for his role."
+    },
+    {
+      "role": "user",
+      "content": "need similar for Kenny\nMatt consistently prioritizes work well based on urgency and impact to the plant and our customers. He plans his day effectively, organizes tools and materials in advance, and adjusts his plans when unexpected issues arise to keep work moving with minimal disruption. Matt works independently on most routine and many complex tasks, and he makes sound decisions about when to escalate issues or request support. Overall, he demonstrates a strong level of planning and foresight that solidly meets expectations."
+    },
+    {
+      "role": "assistant",
+      "content": "Kenny consistently prioritizes work based on urgency and impact to the plant and our customers. He plans his day effectively, organizes tools and materials so jobs can be completed efficiently, and adjusts his plans when unexpected issues arise to keep work moving. Kenny works independently on most routine tasks and some more complex ones, and generally makes appropriate decisions about when to escalate issues or request support. Overall, he demonstrates a solid level of planning and foresight that meets expectations."
+    },
+    {
+      "role": "user",
+      "content": "i need this to sound stronger. kenny is a good tech but stil lmeets expectations"
+    },
+    {
+      "role": "assistant",
+      "content": "Kenny consistently prioritizes work well based on urgency and impact to the plant and our customers. He plans his day effectively, organizes tools and materials in advance so jobs can be completed efficiently, and adjusts his plans when unexpected issues arise to keep work moving with minimal disruption. Kenny works independently on most routine tasks and many complex ones, and generally makes sound decisions about when to escalate issues or request support. Overall, he demonstrates a strong level of planning and foresight that clearly meets expectations for his role."
+    },
+    {
+      "role": "user",
+      "content": "her eis an example from Alex. I need one for Kenny as well. they bot partially meet expectations. kenny sends emails but not for every job same as alex.\n\nAlex communicates clearly and directly in day to day interactions and completes plant replacements with the required field details, sharing his knowledge with leadership and peers as needed. However, Alex has not consistently met expectations regarding required email communications. Our department relies on timely, complete email updates for all completed work, and these updates have often been infrequent or missing necessary information. Improving the accuracy and consistency of email updates in this area is essential to fully meeting expectations in 2026."
+    },
+    {
+      "role": "assistant",
+      "content": "Kenny communicates clearly and directly in day‑to‑day interactions and completes plant replacements with the required field details, sharing his knowledge with leadership and peers as needed. However, Kenny has not consistently met expectations regarding required email communications. Our department relies on timely, complete email updates for all completed work, and these updates have sometimes been missing or have lacked necessary information. Improving the accuracy and consistency of email updates in this area is essential for Kenny to fully meet expectations in 2026."
+    },
+    {
+      "role": "user",
+      "content": "this is an exceeds expectations. make it for meets expectations for Kenny\n\nMatt consistently demonstrates strong collaboration with leadership, coworkers, and other departments to ensure customer impacting issues are addressed efficiently. He is well liked, approachable, and actively contributes to a positive team atmosphere. Matt is quick to offer help when others need it, whether that means taking on extra work, sharing knowledge, or adjusting his plans to support a teammate, and his cooperative attitude clearly exceeds expectations and positively impacts overall team performance."
+    },
+    {
+      "role": "assistant",
+      "content": "Kenny demonstrates solid collaboration with leadership, coworkers, and other departments to help ensure customer‑impacting issues are addressed efficiently. He is approachable, works well with others, and contributes to a positive team atmosphere. Kenny is willing to offer help when others need it, such as sharing knowledge or adjusting his plans to support a teammate. Overall, his cooperative attitude meets expectations and supports effective team performance."
+    },
+    {
+      "role": "user",
+      "content": "Here is an exceeds example. I need a meets for Kenny\n\nJosh consistently demonstrates strong resilience and flexibility in daily operations, adjusting effectively to shifting priorities, changing work locations, and unexpected issues. He handles routine pressure without losing focus and is receptive to constructive feedback. Josh regularly volunteers to take on additional work, including driving long distances or adjusting his schedule to support the team and our customers. Overall, he adapts well to unforeseen challenges while staying focused on resolving problems, clearly exceeding expectations in this area."
+    },
+    {
+      "role": "assistant",
+      "content": "Kenny demonstrates solid resilience and flexibility in daily operations, adjusting to shifting priorities and unexpected issues as needed. He generally handles routine pressure without losing focus and is receptive to constructive feedback. Kenny is willing to take on additional work or adjust his plans when asked in order to support the team and our customers. Overall, he adapts to unforeseen challenges and remains focused on resolving problems in a way that meets expectations for his role."
+    },
+    {
+      "role": "user",
+      "content": "Give me something similar for Mike but without mentioning fiber. reword as needed:\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Matt has demonstrated a growing understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He is increasingly effective at identifying root causes of outages and plant impairments by following established troubleshooting steps and is resolving issues more efficiently than in prior years. Matt has shown clear improvement since last year, especially in his use of online tools, test equipment, and adherence to TQA standards. While he is not yet as experienced with fiber, he actively takes every opportunity to learn and is able to handle minor splicing jobs with appropriate guidance. His continued effort to build fiber skills, combined with his steady progress in core maintenance responsibilities, shows strong growth in his overall job knowledge"
+    },
+    {
+      "role": "assistant",
+      "content": "Description: Demonstrates a solid understanding of the expectations of their job as well as the related processes and technology tools.\n\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment and the HFC network. Mike has demonstrated a growing understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He is increasingly effective at identifying root causes of outages and plant impairments by following established troubleshooting steps and is resolving issues more efficiently than in prior years. Mike has shown clear improvement since last year, especially in his use of online tools, test equipment, and adherence to TQA standards. His continued effort to build his skills, combined with steady progress in core maintenance responsibilities, reflects strong growth in his overall job knowledge."
+    },
+    {
+      "role": "user",
+      "content": "i ned something similar to this expect Mike will not meet expectations due to having a write up for not using his fall arrest ahrness while working aloft.\n\nMatt consistently prioritizes work well based on urgency and impact to the plant and our customers. He plans his day effectively, organizes tools and materials in advance, and adjusts his plans when unexpected issues arise to keep work moving with minimal disruption. Matt works independently on most routine and many complex tasks, and he makes sound decisions about when to escalate issues or request support. Overall, he demonstrates a strong level of planning and foresight that solidly meets expectations."
+    },
+    {
+      "role": "assistant",
+      "content": "Mike generally prioritizes work appropriately based on urgency and impact to the plant and our customers. He plans his day, organizes tools and materials, and is able to adjust when unexpected issues arise to keep work moving. Mike can work independently on most routine tasks and makes reasonable decisions about when to escalate issues or request support. However, he received a formal write‑up this year for working aloft without using his fall arrest harness, which is a serious safety violation and does not align with company expectations or safety standards. Due to this incident, Mike does not meet overall expectations in this area for 2025, and consistent adherence to all safety procedures will be essential moving forward."
+    },
+    {
+      "role": "user",
+      "content": "i need something similar exept Mike exceed expectations. his emails are detailed with bullet points and the require screenshots.\n\nMatt meets company expectations for clear and effective communication. He provides straightforward, easy to understand updates from the field and generally includes the necessary details in his emails, particularly when documenting plant replacements and completed work. Continued attention to ensuring all required information is consistently included in emails will help strengthen his communication going forward."
+    },
+    {
+      "role": "assistant",
+      "content": "Mike exceeds company expectations for clear and effective communication. He provides concise, easy‑to‑understand updates from the field and consistently includes all required details in his emails, especially when documenting plant replacements and completed work. His messages are well‑organized, often using bullet points and relevant screenshots to clearly outline what was found, what was done, and any follow‑up needed. This level of detail and structure not only supports leadership and peers but also sets a strong standard for documentation and communication within the team."
+    },
+    {
+      "role": "user",
+      "content": "i need somthing similar for Mike, they both exceed expectations:"
+    },
+    {
+      "role": "assistant",
+      "content": "Here’s an exceeds‑expectations version for Mike, modeled on what you used for Matt but tuned to Mike’s strengths:\n\nMike consistently demonstrates strong collaboration with leadership, coworkers, and other departments to ensure customer‑impacting issues are addressed efficiently. He is approachable, well‑respected, and actively contributes to a positive team atmosphere. Mike is quick to offer help when others need it, whether that means taking on extra work, sharing his knowledge, or adjusting his plans to support a teammate. His cooperative attitude and willingness to support the broader team clearly exceed expectations and have a positive impact on overall team performance."
+    },
+    {
+      "role": "user",
+      "content": "Matt consistently demonstrates strong collaboration with leadership, coworkers, and other departments to ensure customer impacting issues are addressed efficiently. He is well liked, approachable, and actively contributes to a positive team atmosphere. Matt is quick to offer help when others need it, whether that means taking on extra work, sharing knowledge, or adjusting his plans to support a teammate, and his cooperative attitude clearly exceeds expectations and positively impacts overall team performance."
+    },
+    {
+      "role": "assistant",
+      "content": "Mike consistently demonstrates strong collaboration with leadership, coworkers, and other departments to ensure customer‑impacting issues are addressed efficiently. He is well liked, approachable, and actively contributes to a positive team atmosphere. Mike is quick to offer help when others need it, whether that means taking on extra work, sharing knowledge, or adjusting his plans to support a teammate, and his cooperative attitude clearly exceeds expectations and positively impacts overall team performance."
+    },
+    {
+      "role": "user",
+      "content": "need something similar for Mike but he meets expectatiosn not exceeds like in this example:\n\nMatt demonstrates strong resilience and flexibility in daily operations, adjusting effectively to shifting priorities, changing locations, and unexpected issues. He handles routine pressure without losing focus and is receptive to constructive feedback. Matt regularly volunteers to help by driving to other zones to pick up work and support teammates, often working overtime to meet customer and business needs. Overall, he adapts well to unforeseen challenges while staying focused on resolving problems and exceeds expectations in this area."
+    },
+    {
+      "role": "assistant",
+      "content": "Mike demonstrates solid resilience and flexibility in daily operations, adjusting to shifting priorities, changing locations, and unexpected issues as needed. He generally handles routine pressure without losing focus and is receptive to constructive feedback. Mike is willing to help support the team when asked, including taking on additional work or adjusting his plans to meet customer and business needs. Overall, he adapts to unforeseen challenges and stays focused on resolving problems in a way that meets expectations in this area."
+    },
+    {
+      "role": "user",
+      "content": "give me some more options for this: Overall, he adapts to unforeseen challenges and stays focused on resolving problems in a way that meets expectations in this area."
+    },
+    {
+      "role": "assistant",
+      "content": "Here are several alternative closing sentences you can use:\n\n1. “Overall, he responds appropriately to unforeseen challenges and remains focused on resolution, meeting expectations in this area.”\n\n2. “Overall, he manages unexpected issues effectively and keeps his attention on resolving problems, consistently meeting expectations.”\n\n3. “Overall, his ability to handle unforeseen challenges and see issues through to resolution is in line with expectations for his role.”\n\n4. “Overall, he demonstrates a reliable ability to navigate unexpected situations and drive problems to resolution, meeting expectations.”\n\n5. “Overall, he adapts to changing conditions and follows through on problem resolution at a level that meets expectations.”\n\n6. “Overall, his response to unforeseen challenges and commitment to resolving issues is steady and meets company expectations in this area.”\n\n7. “Overall, he shows dependable adaptability to unexpected issues and maintains problem‑solving focus consistent with expectations.”"
+    },
+    {
+      "role": "user",
+      "content": "ok, i need somethign similar to this example for Tristan but leave out fiber experience at the end."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it. I’ll base Tristan’s on this example you used for Matt, but remove the fiber portion and adjust wording to fit a “meets expectations / growing” narrative:\n\n> Job knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment and the HFC network. Tristan has demonstrated a growing understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He is increasingly effective at identifying root causes of outages and plant impairments by following established troubleshooting steps and is resolving issues more efficiently than in prior periods. Tristan has shown clear improvement this year, especially in his use of online tools, test equipment, and adherence to TQA standards. His continued effort to build his skills, combined with steady progress in core maintenance responsibilities, reflects strong growth in his overall job knowledge."
+    },
+    {
+      "role": "user",
+      "content": "woops, forgot to send the example\nJob knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment, HFC, and fiber optics. Matt has demonstrated a growing understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He is increasingly effective at identifying root causes of outages and plant impairments by following established troubleshooting steps and is resolving issues more efficiently than in prior years. Matt has shown clear improvement since last year, especially in his use of online tools, test equipment, and adherence to TQA standards. While he is not yet as experienced with fiber, he actively takes every opportunity to learn and is able to handle minor splicing jobs with appropriate guidance. His continued effort to build fiber skills, combined with his steady progress in core maintenance responsibilities, shows strong growth in his overall job knowledge."
+    },
+    {
+      "role": "assistant",
+      "content": "Job knowledge encompasses several key areas, including Outage Management, Online Tools/Telemetry, TQA standards, and expertise in test equipment and the HFC network. Tristan has demonstrated a growing understanding of the maintenance technician role, the HFC network, and the tools necessary for effective troubleshooting. He is increasingly effective at identifying root causes of outages and plant impairments by following established troubleshooting steps and is resolving issues more efficiently than in prior years. Tristan has shown clear improvement since last year, especially in his use of online tools, test equipment, and adherence to TQA standards. His continued effort to build his skills, combined with steady progress in core maintenance responsibilities, shows strong growth in his overall job knowledge."
+    },
+    {
+      "role": "user",
+      "content": "i need something similar for Tristan:\n\nMatt consistently prioritizes work well based on urgency and impact to the plant and our customers. He plans his day effectively, organizes tools and materials in advance, and adjusts his plans when unexpected issues arise to keep work moving with minimal disruption. Matt works independently on most routine and many complex tasks, and he makes sound decisions about when to escalate issues or request support. Overall, he demonstrates a strong level of planning and foresight that solidly meets expectations."
+    },
+    {
+      "role": "assistant",
+      "content": "Tristan generally prioritizes work appropriately based on urgency and impact to the plant and our customers. He plans his day, organizes tools and materials to support efficient completion of tasks, and adjusts his plans when unexpected issues arise to keep work moving. Tristan can work independently on most routine tasks and is developing his ability to handle more complex work, making reasonable decisions about when to escalate issues or request support. Overall, he demonstrates a solid level of planning and foresight that meets expectations for his role."
+    },
+    {
+      "role": "user",
+      "content": "i need somthign similar for Tristan: Matt meets company expectations for clear and effective communication. He provides straightforward, easy to understand updates from the field and generally includes the necessary details in his emails, particularly when documenting plant replacements and completed work. Continued attention to ensuring all required information is consistently included in emails will help strengthen his communication going forward."
+    },
+    {
+      "role": "assistant",
+      "content": "Tristan meets company expectations for clear and effective communication. He provides straightforward, easy‑to‑understand updates from the field and generally includes the necessary details in his emails, particularly when documenting plant replacements and completed work. Continued focus on ensuring all required information is consistently included in emails will help further strengthen his communication going forward."
+    },
+    {
+      "role": "user",
+      "content": "this example is exceeds. I need one for Tristan that meets expectations.\n\nMatt consistently demonstrates strong collaboration with leadership, coworkers, and other departments to ensure customer impacting issues are addressed efficiently. He is well liked, approachable, and actively contributes to a positive team atmosphere. Matt is quick to offer help when others need it, whether that means taking on extra work, sharing knowledge, or adjusting his plans to support a teammate, and his cooperative attitude clearly exceeds expectations and positively impacts overall team performance."
+    },
+    {
+      "role": "assistant",
+      "content": "Tristan demonstrates solid collaboration with leadership, coworkers, and other departments to help ensure customer‑impacting issues are addressed efficiently. He is approachable, works well with others, and contributes to a positive team atmosphere. Tristan is willing to offer help when others need it, such as sharing knowledge or adjusting his plans to support a teammate. Overall, his cooperative attitude meets expectations and supports effective team performance."
+    },
+    {
+      "role": "user",
+      "content": "this example exceeds, i need something similar for meets expectations for tristan"
+    },
+    {
+      "role": "user",
+      "content": "this example exceeds, i need something similar for meets expectations for tristan"
+    },
+    {
+      "role": "assistant",
+      "content": "Tristan demonstrates reliable resilience and flexibility in daily operations, adjusting to shifting priorities, changing locations, and unexpected issues as needed. He generally handles routine pressure without losing focus and is receptive to constructive feedback. Tristan is willing to support the team when asked, including taking on additional work or adjusting his plans to meet customer and business needs. Overall, he manages unforeseen challenges appropriately and remains focused on resolving problems at a level that meets expectations in this area."
+    },
+    {
+      "role": "user",
+      "content": "I have this employee an exceeds expectations for communicates effectively. I had to change it to a partially meets due to haveing a final written warning. can you word this properly pelase\n\nDerik consistently provides clear, detailed, and timely updates, especially when documenting plant replacements and completed work, and reliably includes all required information in emails. However, Derik received a Final Written Warning in Dec. 2025 for using unprofessional language in a group chat. He has done well since and has not had any repeat offences but due to this he has failed to meet expectations."
+    },
+    {
+      "role": "user",
+      "content": "I have this employee an exceeds expectations for communicates effectively. I had to change it to a partially meets due to haveing a final written warning. can you word this properly pelase\n\nDerik consistently provides clear, detailed, and timely updates, especially when documenting plant replacements and completed work, and reliably includes all required information in emails. However, Derik received a Final Written Warning in Dec. 2025 for using unprofessional language in a group chat. He has done well since and has not had any repeat offences but due to this he has failed to meet expectations."
+    },
+    {
+      "role": "assistant",
+      "content": "Derik consistently provides clear, detailed, and timely updates, especially when documenting plant replacements and completed work, and reliably includes all required information in his emails. However, he received a Final Written Warning in December 2025 for using unprofessional language in a group chat, which does not align with company expectations for professional communication. While he has done well since and has not had any repeat offenses, this incident impacts his overall rating, and his performance in this area is assessed as partially meeting expectations for the review period."
+    }
+  ],
+  "created": "2025-12-04T07:45:24.340Z",
+  "lastModified": "2025-12-13T04:15:06.742Z"
+}

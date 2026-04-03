@@ -1,0 +1,1081 @@
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+const express = require('express');
+const basicAuth = require('express-basic-auth');
+const { v4: uuidv4 } = require('uuid');
+const axios = require('axios');
+
+// ======== .env (explicit path next to server.js) ========
+const dotenvResult = require('dotenv').config({ path: path.join(__dirname, '.env') });
+if (dotenvResult.error) {
+  fs.appendFileSync('server.log', `[${new Date().toISOString()}] ⚠ Failed to load .env: ${dotenvResult.error}\n`);
+}
+
+// ======== tiny logger ========
+const log = (msg) => fs.appendFileSync('server.log', `[${new Date().toISOString()}] ${msg}\n`);
+
+// ======== env ========
+const AUTH_USER = process.env.AUTH_USER || '';
+const AUTH_PASS = process.env.AUTH_PASS || '';
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY || '';
+const OPENAI_MODEL = process.env.OPENAI_MODEL || 'gpt-4';
+const DEFAULT_PROMPT = process.env.DEFAULT_PROMPT || 'You are a helpful assistant.';
+
+// Create sessions directory if it doesn't exist
+const SESSIONS_DIR = path.join(__dirname, 'sessions');
+if (!fs.existsSync(SESSIONS_DIR)) {
+  fs.mkdirSync(SESSIONS_DIR);
+  log('📁 Created sessions directory');
+}
+
+// visibility on boot
+log(`🔐 Auth ${AUTH_USER && AUTH_PASS ? 'ENABLED' : 'DISABLED'}${AUTH_USER ? ` for user "${AUTH_USER}"` : ''}`);
+log(`🤖 OpenAI API Key ${OPENAI_API_KEY ? 'configured' : 'MISSING'}`);
+
+// ======== Web Search Function ========
+async function searchWeb(query) {
+  try {
+    log(`🔍 Searching web for: "${query}"`);
+    
+    // Using DuckDuckGo Instant Answer API (free, no key needed)
+    const response = await axios.get(`https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1&skip_disambig=1`, {
+      timeout: 10000,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; ChatBot/1.0)'
+      }
+    });
+    
+    const data = response.data;
+    let results = [];
+    
+    // Collect different types of results
+    if (data.Answer) {
+      results.push(`Answer: ${data.Answer}`);
+    }
+    
+    if (data.Abstract && data.Abstract !== data.Answer) {
+      results.push(`Info: ${data.Abstract}`);
+    }
+    
+    if (data.Definition) {
+      results.push(`Definition: ${data.Definition}`);
+    }
+    
+    // Add related topics if no direct answer
+    if (results.length === 0 && data.RelatedTopics && data.RelatedTopics.length > 0) {
+      const relatedInfo = data.RelatedTopics
+        .slice(0, 3)
+        .map(topic => topic.Text)
+        .filter(text => text && text.length > 10)
+        .join(' ');
+      
+      if (relatedInfo) {
+        results.push(`Related: ${relatedInfo}`);
+      }
+    }
+    
+    const searchResult = results.length > 0 ? results.join('\n') : 'No specific results found for this query.';
+    log(`✅ Web search completed, found ${results.length} results`);
+    return searchResult;
+    
+  } catch (error) {
+    log(`❌ Web search failed: ${error.message}`);
+    return `Search unavailable: ${error.message}`;
+  }
+}
+
+// ======== app ========
+const app = express();
+app.set('trust proxy', true);    // honor X-Forwarded-For when behind Caddy
+app.disable('x-powered-by');     // hide Express fingerprint
+
+// Parse JSON bodies
+app.use(express.json({ limit: '10mb' }));
+
+// -------- Auth (conditional) --------
+let protect = (req, res, next) => next(); // no-op by default
+if (AUTH_USER && AUTH_PASS) {
+  const users = { [AUTH_USER]: AUTH_PASS };
+  protect = basicAuth({
+    users,
+    challenge: true,
+    unauthorizedResponse: 'Unauthorized',
+  });
+} else {
+  log('ℹ️ Auth disabled (missing AUTH_USER/AUTH_PASS). /helper is OPEN.');
+}
+
+// -------- Session Helper Functions --------
+function getSessionPath(sessionId) {
+  return path.join(SESSIONS_DIR, `${sessionId}.json`);
+}
+
+function generateSessionId() {
+  return uuidv4();
+}
+
+function generateTitleFromMessage(message) {
+  // Extract first 40 characters, cut at word boundary
+  const truncated = message.substring(0, 40);
+  const lastSpace = truncated.lastIndexOf(' ');
+  if (lastSpace > 20) {
+    return truncated.substring(0, lastSpace) + '...';
+  }
+  return truncated + (message.length > 40 ? '...' : '');
+}
+
+function getTokenParameter(model) {
+  // Models that require max_completion_tokens
+  const newModels = ['gpt-5', 'o1', 'o3', 'o4'];
+  return newModels.some(m => model.startsWith(m)) ? 'max_completion_tokens' : 'max_tokens';
+}
+
+function supportsTemperature(model) {
+  // Models that don't support custom temperature (only default value of 1)
+  const temperatureRestrictedModels = ['gpt-5', 'o1', 'o3', 'o4'];
+  return !temperatureRestrictedModels.some(m => model.startsWith(m));
+}
+
+function supportsStreaming(model) {
+  // Add models that require verified org for streaming
+  const streamingRestrictedModels = ['gpt-5', 'o1', 'o3'];
+  return !streamingRestrictedModels.some(m => model.startsWith(m));
+}
+
+function supportsFunctions(model) {
+  // Models that don't support function calling
+  const functionRestrictedModels = ['o1', 'o3', 'o4'];
+  return !functionRestrictedModels.some(m => model.startsWith(m));
+}
+
+// -------- Static routes --------
+// PUBLIC landing
+app.use('/', express.static(path.join(__dirname, 'public')));
+
+// PROTECTED Helper UI (only if auth enabled; otherwise open)
+app.use('/helper', protect, express.static(path.join(__dirname, 'helper')));
+
+// -------- API Config (protected) --------
+app.get('/api/config', protect, (req, res) => {
+  const config = {
+    apiKey: OPENAI_API_KEY ? 'configured' : '',  // Don't expose actual key
+    model: OPENAI_MODEL,
+    preamble: DEFAULT_PROMPT,
+    streaming: true,
+    webSearch: true  // Indicate web search is available
+  };
+  
+  log(`📤 Config requested - API key ${OPENAI_API_KEY ? 'provided' : 'missing'}, Web search enabled`);
+  res.json(config);
+});
+
+// -------- Session Management API --------
+
+// Get all sessions
+app.get('/api/sessions', protect, (req, res) => {
+  try {
+    const sessionFiles = fs.readdirSync(SESSIONS_DIR).filter(file => file.endsWith('.json'));
+    const sessions = [];
+    
+    for (const file of sessionFiles) {
+      const sessionId = file.replace('.json', '');
+      const sessionPath = path.join(SESSIONS_DIR, file);
+      
+      try {
+        const sessionData = JSON.parse(fs.readFileSync(sessionPath, 'utf8'));
+        const stats = fs.statSync(sessionPath);
+        
+        sessions.push({
+          id: sessionId,
+          title: sessionData.title || 'Untitled Chat',
+          lastModified: stats.mtime,
+          messageCount: sessionData.messages ? sessionData.messages.length : 0,
+          created: sessionData.created || stats.birthtime
+        });
+      } catch (error) {
+        log(`⚠ Error reading session ${sessionId}: ${error.message}`);
+      }
+    }
+    
+    // Sort by last modified, newest first
+    sessions.sort((a, b) => new Date(b.lastModified) - new Date(a.lastModified));
+    
+    res.json(sessions);
+  } catch (error) {
+    log(`❌ Error listing sessions: ${error.message}`);
+    res.status(500).json({ error: 'Failed to list sessions' });
+  }
+});
+
+// Create new session
+app.post('/api/sessions', protect, (req, res) => {
+  const { title } = req.body;
+  const sessionId = generateSessionId();
+  const sessionPath = getSessionPath(sessionId);
+  
+  const sessionData = {
+    id: sessionId,
+    title: title || 'New Chat',
+    messages: [],
+    created: new Date().toISOString(),
+    lastModified: new Date().toISOString()
+  };
+  
+  try {
+    fs.writeFileSync(sessionPath, JSON.stringify(sessionData, null, 2));
+    log(`✅ Created new session: ${sessionId}`);
+    res.json({ id: sessionId, title: sessionData.title });
+  } catch (error) {
+    log(`❌ Error creating session: ${error.message}`);
+    res.status(500).json({ error: 'Failed to create session' });
+  }
+});
+
+// Get specific session
+app.get('/api/sessions/:id', protect, (req, res) => {
+  const { id } = req.params;
+  const sessionPath = getSessionPath(id);
+  
+  try {
+    if (!fs.existsSync(sessionPath)) {
+      return res.status(404).json({ error: 'Session not found' });
+    }
+    
+    const sessionData = JSON.parse(fs.readFileSync(sessionPath, 'utf8'));
+    res.json(sessionData);
+  } catch (error) {
+    log(`❌ Error loading session ${id}: ${error.message}`);
+    res.status(500).json({ error: 'Failed to load session' });
+  }
+});
+
+// Update session
+app.put('/api/sessions/:id', protect, (req, res) => {
+  const { id } = req.params;
+  const { messages, title } = req.body;
+  const sessionPath = getSessionPath(id);
+  
+  try {
+    let sessionData = {};
+    if (fs.existsSync(sessionPath)) {
+      sessionData = JSON.parse(fs.readFileSync(sessionPath, 'utf8'));
+    }
+    
+    sessionData.id = id;
+    sessionData.messages = messages || sessionData.messages || [];
+    sessionData.title = title || sessionData.title || 'Untitled Chat';
+    sessionData.lastModified = new Date().toISOString();
+    
+    // Auto-generate title from first message if still default
+    if (sessionData.title === 'New Chat' && sessionData.messages.length > 0) {
+      const firstUserMessage = sessionData.messages.find(msg => msg.role === 'user');
+      if (firstUserMessage) {
+        sessionData.title = generateTitleFromMessage(firstUserMessage.content);
+      }
+    }
+    
+    fs.writeFileSync(sessionPath, JSON.stringify(sessionData, null, 2));
+    log(`💾 Saved session ${id}`);
+    res.json({ success: true });
+  } catch (error) {
+    log(`❌ Error saving session ${id}: ${error.message}`);
+    res.status(500).json({ error: 'Failed to save session' });
+  }
+});
+
+// Delete session
+app.delete('/api/sessions/:id', protect, (req, res) => {
+  const { id } = req.params;
+  const sessionPath = getSessionPath(id);
+  
+  try {
+    if (fs.existsSync(sessionPath)) {
+      fs.unlinkSync(sessionPath);
+      log(`🗑️ Deleted session ${id}`);
+      res.json({ success: true });
+    } else {
+      res.status(404).json({ error: 'Session not found' });
+    }
+  } catch (error) {
+    log(`❌ Error deleting session ${id}: ${error.message}`);
+    res.status(500).json({ error: 'Failed to delete session' });
+  }
+});
+
+// -------- Chat API with Web Search (protected) --------
+app.post('/api/chat', protect, async (req, res) => {
+  try {
+    // Check if model supports streaming for this org
+    if (!supportsStreaming(OPENAI_MODEL)) {
+      log(`⚠️ Model ${OPENAI_MODEL} requires verified org for streaming, using non-streaming mode`);
+      
+      // Handle the request directly using non-streaming but return in streaming format
+      const { message, conversationHistory = [], sessionId } = req.body;
+      
+      if (!message) {
+        return res.status(400).json({ error: 'Message is required' });
+      }
+      
+      if (!OPENAI_API_KEY) {
+        log('❌ Chat request failed - missing OpenAI API key');
+        return res.status(500).json({ error: 'OpenAI API key not configured' });
+      }
+      
+      // Prepare the request (same as your simple endpoint but with functions)
+      const MAX_HISTORY_FOR_API = 30;
+      const truncatedHistory = conversationHistory.slice(-MAX_HISTORY_FOR_API);
+      
+      const messages = [
+        { role: 'system', content: DEFAULT_PROMPT + ' You can search for current information when needed using the search_web function. Use it for weather, prices, news, stock prices, cryptocurrency values, current events, or any time-sensitive information.' },
+        ...truncatedHistory,
+        { role: 'user', content: message }
+      ];
+      
+      const requestBody = {
+        model: OPENAI_MODEL,
+        messages: messages
+      };
+      
+      if (supportsTemperature(OPENAI_MODEL)) {
+        requestBody.temperature = 0.7;
+      }
+      
+      if (supportsFunctions(OPENAI_MODEL)) {
+        requestBody.functions = [{
+          name: 'search_web',
+          description: 'Search the web for current information like weather, prices, news, stock prices, cryptocurrency values, current events, etc.',
+          parameters: {
+            type: 'object',
+            properties: {
+              query: {
+                type: 'string',
+                description: 'The search query to find current information'
+              }
+            },
+            required: ['query']
+          }
+        }];
+        requestBody.function_call = 'auto';
+      }
+      
+      requestBody[getTokenParameter(OPENAI_MODEL)] = 2000;
+      
+      // Make non-streaming request
+      const response = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${OPENAI_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestBody)
+      });
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        log(`❌ OpenAI API error: ${response.status} ${response.statusText} - ${errorText}`);
+        return res.status(500).json({ error: `OpenAI API error: ${response.status}` });
+      }
+      
+      const data = await response.json();
+      const choice = data.choices[0];
+      let assistantMessage = '';
+      
+      // Handle function call if present
+      if (choice.message.function_call) {
+        const functionCall = choice.message.function_call;
+        log(`🔧 Function called: ${functionCall.name} with args: ${functionCall.arguments}`);
+        
+        if (functionCall.name === 'search_web') {
+          const args = JSON.parse(functionCall.arguments);
+          const searchResult = await searchWeb(args.query);
+          
+          // Make a second request with the search results
+          const followUpMessages = [
+            ...messages,
+            { role: 'assistant', content: null, function_call: functionCall },
+            { role: 'function', name: 'search_web', content: searchResult }
+          ];
+          
+          const followUpRequest = {
+            model: OPENAI_MODEL,
+            messages: followUpMessages
+          };
+          
+          if (supportsTemperature(OPENAI_MODEL)) {
+            followUpRequest.temperature = 0.7;
+          }
+          
+          followUpRequest[getTokenParameter(OPENAI_MODEL)] = 2000;
+          
+          const followUpResponse = await fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${OPENAI_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(followUpRequest)
+          });
+          
+          if (followUpResponse.ok) {
+            const followUpData = await followUpResponse.json();
+            assistantMessage = followUpData.choices[0].message.content;
+          } else {
+            assistantMessage = `I searched for "${args.query}" and found: ${searchResult}`;
+          }
+        }
+      } else {
+        assistantMessage = choice.message.content;
+      }
+      
+      // Return in streaming format for UI compatibility
+      res.writeHead(200, {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-cache',
+        'Connection': 'keep-alive',
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Headers': 'Cache-Control'
+      });
+      
+      // Send the complete response as if it was streamed
+      res.write(`data: ${JSON.stringify({ content: assistantMessage })}\n\n`);
+      res.write('data: {"done": true}\n\n');
+      res.end();
+      
+      log('✅ Non-streaming chat completed with web search capability');
+      return;
+    }
+    
+    const { message, conversationHistory = [], sessionId } = req.body;
+    
+    if (!message) {
+      return res.status(400).json({ error: 'Message is required' });
+    }
+    
+    if (!OPENAI_API_KEY) {
+      log('❌ Chat request failed - missing OpenAI API key');
+      return res.status(500).json({ error: 'OpenAI API key not configured' });
+    }
+    
+    log(`💬 Chat request with web search: "${message.substring(0, 50)}${message.length > 50 ? '...' : ''}"`);
+    
+    // Truncate history to keep only recent messages for OpenAI API
+    const MAX_HISTORY_FOR_API = 30; // Keep last 30 messages for context
+    const truncatedHistory = conversationHistory.slice(-MAX_HISTORY_FOR_API);
+    
+    // Enhanced system prompt for web search
+    const enhancedPrompt = DEFAULT_PROMPT + ' You can search for current information when needed using the search_web function. Use it for weather, prices, news, stock prices, cryptocurrency values, current events, or any time-sensitive information that you might not have up-to-date knowledge about.';
+    
+    // Prepare messages for OpenAI (using truncated history)
+    const messages = [
+      { role: 'system', content: enhancedPrompt },
+      ...truncatedHistory,
+      { role: 'user', content: message }
+    ];
+    
+    log(`📝 Sending ${truncatedHistory.length} previous messages to OpenAI (${conversationHistory.length} total in history)`);
+    
+    // Set up Server-Sent Events for streaming
+    res.writeHead(200, {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-cache',
+      'Connection': 'keep-alive',
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Headers': 'Cache-Control'
+    });
+    
+    // Build request body with functions if supported
+    const requestBody = {
+      model: OPENAI_MODEL,
+      messages: messages,
+      stream: true
+    };
+    
+    // Add temperature only if model supports it
+    if (supportsTemperature(OPENAI_MODEL)) {
+      requestBody.temperature = 0.7;
+    }
+    
+    // Add functions if model supports them
+    if (supportsFunctions(OPENAI_MODEL)) {
+      requestBody.functions = [{
+        name: 'search_web',
+        description: 'Search the web for current information like weather, prices, news, stock prices, cryptocurrency values, current events, etc.',
+        parameters: {
+          type: 'object',
+          properties: {
+            query: {
+              type: 'string',
+              description: 'The search query to find current information'
+            }
+          },
+          required: ['query']
+        }
+      }];
+      requestBody.function_call = 'auto';
+    }
+    
+    // Add the correct token parameter based on model
+    requestBody[getTokenParameter(OPENAI_MODEL)] = 2000;
+    
+    // Make request to OpenAI (non-streaming)
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${OPENAI_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(requestBody)
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      log(`❌ OpenAI API error: ${response.status} ${response.statusText} - ${errorText}`);
+      return res.status(500).json({ error: `OpenAI API error: ${response.status}` });
+    }
+    
+    const data = await response.json();
+    const choice = data.choices[0];
+    let assistantMessage = '';
+    
+    // Handle function call if present
+    if (choice.message.function_call) {
+      const functionCall = choice.message.function_call;
+      log(`🔧 Function called: ${functionCall.name} with args: ${functionCall.arguments}`);
+      
+      if (functionCall.name === 'search_web') {
+        const args = JSON.parse(functionCall.arguments);
+        const searchResult = await searchWeb(args.query);
+        
+        // Make a second request with the search results
+        const followUpMessages = [
+          ...messages,
+          { role: 'assistant', content: null, function_call: functionCall },
+          { role: 'function', name: 'search_web', content: searchResult }
+        ];
+        
+        const followUpRequest = {
+          model: OPENAI_MODEL,
+          messages: followUpMessages
+        };
+        
+        if (supportsTemperature(OPENAI_MODEL)) {
+          followUpRequest.temperature = 0.7;
+        }
+        
+        followUpRequest[getTokenParameter(OPENAI_MODEL)] = 2000;
+        
+        const followUpResponse = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${OPENAI_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(followUpRequest)
+        });
+        
+        if (followUpResponse.ok) {
+          const followUpData = await followUpResponse.json();
+          assistantMessage = followUpData.choices[0].message.content;
+        } else {
+          assistantMessage = `I searched for "${args.query}" and found: ${searchResult}`;
+        }
+      }
+    } else {
+      assistantMessage = choice.message.content;
+    }
+    
+    // Auto-save to session if sessionId provided
+    if (sessionId) {
+      try {
+        const updatedHistory = [
+          ...conversationHistory,
+          { role: 'user', content: message },
+          { role: 'assistant', content: assistantMessage }
+        ];
+        
+        // Limit stored history
+        const MAX_STORED_HISTORY = 100;
+        const limitedHistory = updatedHistory.slice(-MAX_STORED_HISTORY);
+        
+        const sessionPath = getSessionPath(sessionId);
+        let sessionData = {};
+        if (fs.existsSync(sessionPath)) {
+          sessionData = JSON.parse(fs.readFileSync(sessionPath, 'utf8'));
+        }
+        
+        sessionData.id = sessionId;
+        sessionData.messages = limitedHistory;
+        sessionData.lastModified = new Date().toISOString();
+        
+        // Auto-generate title from first message if still default
+        if (sessionData.title === 'New Chat' && limitedHistory.length > 0) {
+          const firstUserMessage = limitedHistory.find(msg => msg.role === 'user');
+          if (firstUserMessage) {
+            sessionData.title = generateTitleFromMessage(firstUserMessage.content);
+          }
+        }
+        
+        if (updatedHistory.length > limitedHistory.length) {
+          log(`📄 Simple chat truncated stored history from ${updatedHistory.length} to ${limitedHistory.length} messages`);
+        }
+        
+        fs.writeFileSync(sessionPath, JSON.stringify(sessionData, null, 2));
+        log(`💾 Simple chat auto-saved to session ${sessionId} (${limitedHistory.length} messages stored)`);
+      } catch (error) {
+        log(`❌ Error auto-saving simple chat session: ${error.message}`);
+      }
+    }
+    
+    log('✅ Simple chat completed with web search capability');
+    res.json({ message: assistantMessage });
+    
+  } catch (error) {
+    log(`❌ Simple chat error: ${error.message}`);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// -------- Health (open) --------
+app.get('/health', (req, res) => res.status(200).send('OK'));
+
+// ======== start ========
+const PORT = parseInt(process.env.PORT || '80', 10);
+const HOST = process.env.HOST || '0.0.0.0';
+
+http.createServer(app).listen(PORT, HOST, () => {
+  log(`🌐 HTTP server running on http://${HOST}:${PORT}`);
+  log(`🏠 Public site: http://${HOST}:${PORT}/`);
+  log(`🔒 Chat UI: http://${HOST}:${PORT}/helper ${AUTH_USER && AUTH_PASS ? '(protected)' : '(open)'}`);
+  log(`🚀 Chat API: http://${HOST}:${PORT}/api/chat ${AUTH_USER && AUTH_PASS ? '(protected)' : '(open)'}`);
+  log(`🔍 Web search capability: ENABLED`);
+  
+  // Check existing sessions
+  try {
+    const sessionFiles = fs.readdirSync(SESSIONS_DIR).filter(file => file.endsWith('.json'));
+    log(`💾 Found ${sessionFiles.length} existing sessions`);
+  } catch (error) {
+    log(`❌ Error reading sessions directory: ${error.message}`);
+  }
+}); information like weather, prices, news, stock prices, cryptocurrency values, current events, etc.',
+        parameters: {
+          type: 'object',
+          properties: {
+            query: {
+              type: 'string',
+              description: 'The search query to find current information'
+            }
+          },
+          required: ['query']
+        }
+      }];
+      requestBody.function_call = 'auto';
+    }
+    
+    // Add the correct token parameter based on model
+    requestBody[getTokenParameter(OPENAI_MODEL)] = 2000;
+    
+    // Make request to OpenAI
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${OPENAI_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(requestBody)
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      log(`❌ OpenAI API error: ${response.status} ${response.statusText} - ${errorText}`);
+      res.write(`data: {"error": "OpenAI API error: ${response.status}"}\n\n`);
+      res.end();
+      return;
+    }
+    
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let fullResponse = '';
+    let functionCall = null;
+    
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      
+      const chunk = decoder.decode(value);
+      const lines = chunk.split('\n').filter(line => line.trim() !== '');
+      
+      for (const line of lines) {
+        if (line.startsWith('data: ')) {
+          const data = line.slice(6);
+          if (data === '[DONE]') {
+            // If we have a function call, execute it and continue
+            if (functionCall && functionCall.name === 'search_web' && functionCall.arguments) {
+              try {
+                log(`🔧 Executing function: ${functionCall.name} with args: ${functionCall.arguments}`);
+                const args = JSON.parse(functionCall.arguments);
+                const searchResult = await searchWeb(args.query);
+                
+                // Send search indicator to user
+                res.write(`data: ${JSON.stringify({ content: `\n\n🔍 *Searching for: ${args.query}*\n\n` })}\n\n`);
+                
+                // Continue conversation with search results
+                const followUpMessages = [
+                  ...messages,
+                  { role: 'assistant', content: null, function_call: functionCall },
+                  { role: 'function', name: 'search_web', content: searchResult }
+                ];
+                
+                const followUpRequest = {
+                  model: OPENAI_MODEL,
+                  messages: followUpMessages,
+                  stream: true
+                };
+                
+                if (supportsTemperature(OPENAI_MODEL)) {
+                  followUpRequest.temperature = 0.7;
+                }
+                
+                followUpRequest[getTokenParameter(OPENAI_MODEL)] = 2000;
+                
+                const followUpResponse = await fetch('https://api.openai.com/v1/chat/completions', {
+                  method: 'POST',
+                  headers: {
+                    'Authorization': `Bearer ${OPENAI_API_KEY}`,
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify(followUpRequest)
+                });
+                
+                if (followUpResponse.ok) {
+                  const followUpReader = followUpResponse.body.getReader();
+                  
+                  while (true) {
+                    const { done: followUpDone, value: followUpValue } = await followUpReader.read();
+                    if (followUpDone) break;
+                    
+                    const followUpChunk = decoder.decode(followUpValue);
+                    const followUpLines = followUpChunk.split('\n').filter(line => line.trim() !== '');
+                    
+                    for (const followUpLine of followUpLines) {
+                      if (followUpLine.startsWith('data: ')) {
+                        const followUpData = followUpLine.slice(6);
+                        if (followUpData === '[DONE]') {
+                          res.write('data: {"done": true}\n\n');
+                          break;
+                        }
+                        
+                        try {
+                          const followUpParsed = JSON.parse(followUpData);
+                          if (followUpParsed.choices && followUpParsed.choices[0] && followUpParsed.choices[0].delta && followUpParsed.choices[0].delta.content) {
+                            const content = followUpParsed.choices[0].delta.content;
+                            fullResponse += content;
+                            res.write(`data: ${JSON.stringify({ content })}\n\n`);
+                          }
+                        } catch (e) {
+                          // Skip malformed JSON
+                        }
+                      }
+                    }
+                  }
+                }
+              } catch (error) {
+                log(`❌ Function call error: ${error.message}`);
+                res.write(`data: ${JSON.stringify({ content: `\n\nError searching: ${error.message}` })}\n\n`);
+                res.write('data: {"done": true}\n\n');
+              }
+            } else {
+              res.write('data: {"done": true}\n\n');
+            }
+            break;
+          }
+          
+          try {
+            const parsed = JSON.parse(data);
+            if (parsed.choices && parsed.choices[0] && parsed.choices[0].delta) {
+              const delta = parsed.choices[0].delta;
+              
+              // Handle regular content
+              if (delta.content) {
+                fullResponse += delta.content;
+                res.write(`data: ${JSON.stringify({ content: delta.content })}\n\n`);
+              }
+              
+              // Handle function call
+              if (delta.function_call) {
+                if (!functionCall) {
+                  functionCall = { name: '', arguments: '' };
+                }
+                if (delta.function_call.name) {
+                  functionCall.name += delta.function_call.name;
+                }
+                if (delta.function_call.arguments) {
+                  functionCall.arguments += delta.function_call.arguments;
+                }
+              }
+            }
+          } catch (e) {
+            // Skip malformed JSON
+          }
+        }
+      }
+    }
+    
+    // Auto-save to session if sessionId provided
+    if ((fullResponse || functionCall) && sessionId) {
+      try {
+        const updatedHistory = [
+          ...conversationHistory,
+          { role: 'user', content: message },
+          { role: 'assistant', content: fullResponse || 'Used web search function' }
+        ];
+        
+        // Limit stored history to prevent file from growing too large
+        const MAX_STORED_HISTORY = 100; // Increased from 50
+        const limitedHistory = updatedHistory.slice(-MAX_STORED_HISTORY);
+        
+        const sessionPath = getSessionPath(sessionId);
+        let sessionData = {};
+        if (fs.existsSync(sessionPath)) {
+          sessionData = JSON.parse(fs.readFileSync(sessionPath, 'utf8'));
+        }
+        
+        sessionData.id = sessionId;
+        sessionData.messages = limitedHistory;
+        sessionData.lastModified = new Date().toISOString();
+        
+        // Auto-generate title from first message if still default
+        if (sessionData.title === 'New Chat' && limitedHistory.length > 0) {
+          const firstUserMessage = limitedHistory.find(msg => msg.role === 'user');
+          if (firstUserMessage) {
+            sessionData.title = generateTitleFromMessage(firstUserMessage.content);
+          }
+        }
+        
+        // Log if we truncated the stored history
+        if (updatedHistory.length > limitedHistory.length) {
+          log(`📄 Truncated stored history from ${updatedHistory.length} to ${limitedHistory.length} messages`);
+        }
+        
+        fs.writeFileSync(sessionPath, JSON.stringify(sessionData, null, 2));
+        log(`💾 Auto-saved to session ${sessionId} (${limitedHistory.length} messages stored)`);
+      } catch (error) {
+        log(`❌ Error auto-saving session: ${error.message}`);
+      }
+    }
+    
+    res.end();
+    log('✅ Chat streaming completed with web search capability');
+    
+  } catch (error) {
+    log(`❌ Chat error: ${error.message}`);
+    res.write(`data: {"error": "Internal server error"}\n\n`);
+    res.end();
+  }
+});
+
+// -------- Non-streaming chat endpoint with web search (fallback) --------
+app.post('/api/chat/simple', protect, async (req, res) => {
+  try {
+    const { message, conversationHistory = [], sessionId } = req.body;
+    
+    if (!message) {
+      return res.status(400).json({ error: 'Message is required' });
+    }
+    
+    if (!OPENAI_API_KEY) {
+      log('❌ Simple chat request failed - missing OpenAI API key');
+      return res.status(500).json({ error: 'OpenAI API key not configured' });
+    }
+    
+    log(`💬 Simple chat request with web search: "${message.substring(0, 50)}${message.length > 50 ? '...' : ''}"`);
+    
+    // Truncate history like the streaming endpoint
+    const MAX_HISTORY_FOR_API = 30;
+    const truncatedHistory = conversationHistory.slice(-MAX_HISTORY_FOR_API);
+    
+    // Enhanced system prompt
+    const enhancedPrompt = DEFAULT_PROMPT + ' You can search for current information when needed using the search_web function. Use it for weather, prices, news, stock prices, cryptocurrency values, current events, or any time-sensitive information.';
+    
+    // Prepare messages for OpenAI
+    const messages = [
+      { role: 'system', content: enhancedPrompt },
+      ...truncatedHistory,
+      { role: 'user', content: message }
+    ];
+    
+    log(`📝 Simple chat sending ${truncatedHistory.length} previous messages to OpenAI`);
+    
+    // Build request body with functions if supported
+    const requestBody = {
+      model: OPENAI_MODEL,
+      messages: messages
+    };
+    
+    // Add temperature only if model supports it
+    if (supportsTemperature(OPENAI_MODEL)) {
+      requestBody.temperature = 0.7;
+    }
+    
+    // Add functions if model supports them
+    if (supportsFunctions(OPENAI_MODEL)) {
+      requestBody.functions = [{
+        name: 'search_web',
+        description: 'Search the web for current information like weather, prices, news, stock prices, cryptocurrency values, current events, etc.',
+        parameters: {
+          type: 'object',
+          properties: {
+            query: {
+              type: 'string',
+              description: 'The search query to find current information'
+            }
+          },
+          required: ['query']
+        }
+      }];
+      requestBody.function_call = 'auto';
+    }
+    
+    // Add the correct token parameter based on model
+    requestBody[getTokenParameter(OPENAI_MODEL)] = 2000;
+    
+    // Make request to OpenAI (non-streaming)
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${OPENAI_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(requestBody)
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      log(`❌ OpenAI API error: ${response.status} ${response.statusText} - ${errorText}`);
+      return res.status(500).json({ error: `OpenAI API error: ${response.status}` });
+    }
+    
+    const data = await response.json();
+    const choice = data.choices[0];
+    let assistantMessage = '';
+    
+    // Handle function call if present
+    if (choice.message.function_call) {
+      const functionCall = choice.message.function_call;
+      log(`🔧 Function called: ${functionCall.name} with args: ${functionCall.arguments}`);
+      
+      if (functionCall.name === 'search_web') {
+        const args = JSON.parse(functionCall.arguments);
+        const searchResult = await searchWeb(args.query);
+        
+        // Make a second request with the search results
+        const followUpMessages = [
+          ...messages,
+          { role: 'assistant', content: null, function_call: functionCall },
+          { role: 'function', name: 'search_web', content: searchResult }
+        ];
+        
+        const followUpRequest = {
+          model: OPENAI_MODEL,
+          messages: followUpMessages
+        };
+        
+        if (supportsTemperature(OPENAI_MODEL)) {
+          followUpRequest.temperature = 0.7;
+        }
+        
+        followUpRequest[getTokenParameter(OPENAI_MODEL)] = 2000;
+        
+        const followUpResponse = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${OPENAI_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(followUpRequest)
+        });
+        
+        if (followUpResponse.ok) {
+          const followUpData = await followUpResponse.json();
+          assistantMessage = followUpData.choices[0].message.content;
+        } else {
+          assistantMessage = `I searched for "${args.query}" and found: ${searchResult}`;
+        }
+      }
+    } else {
+      assistantMessage = choice.message.content;
+    }
+    
+    // Auto-save to session if sessionId provided
+    if (sessionId) {
+      try {
+        const updatedHistory = [
+          ...conversationHistory,
+          { role: 'user', content: message },
+          { role: 'assistant', content: assistantMessage }
+        ];
+        
+        // Limit stored history
+        const MAX_STORED_HISTORY = 100;
+        const limitedHistory = updatedHistory.slice(-MAX_STORED_HISTORY);
+        
+        const sessionPath = getSessionPath(sessionId);
+        let sessionData = {};
+        if (fs.existsSync(sessionPath)) {
+          sessionData = JSON.parse(fs.readFileSync(sessionPath, 'utf8'));
+        }
+        
+        sessionData.id = sessionId;
+        sessionData.messages = limitedHistory;
+        sessionData.lastModified = new Date().toISOString();
+        
+        // Auto-generate title from first message if still default
+        if (sessionData.title === 'New Chat' && limitedHistory.length > 0) {
+          const firstUserMessage = limitedHistory.find(msg => msg.role === 'user');
+          if (firstUserMessage) {
+            sessionData.title = generateTitleFromMessage(firstUserMessage.content);
+          }
+        }
+        
+        if (updatedHistory.length > limitedHistory.length) {
+          log(`📄 Simple chat truncated stored history from ${updatedHistory.length} to ${limitedHistory.length} messages`);
+        }
+        
+        fs.writeFileSync(sessionPath, JSON.stringify(sessionData, null, 2));
+        log(`💾 Simple chat auto-saved to session ${sessionId} (${limitedHistory.length} messages stored)`);
+      } catch (error) {
+        log(`❌ Error auto-saving simple chat session: ${error.message}`);
+      }
+    }
+    
+    log('✅ Simple chat completed with web search capability');
+    res.json({ message: assistantMessage });
+    
+  } catch (error) {
+    log(`❌ Simple chat error: ${error.message}`);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// -------- Health (open) --------
+app.get('/health', (req, res) => res.status(200).send('OK'));
+
+// ======== start ========
+const PORT = parseInt(process.env.PORT || '80', 10);
+const HOST = process.env.HOST || '0.0.0.0';
+
+http.createServer(app).listen(PORT, HOST, () => {
+  log(`🌐 HTTP server running on http://${HOST}:${PORT}`);
+  log(`🏠 Public site: http://${HOST}:${PORT}/`);
+  log(`🔒 Chat UI: http://${HOST}:${PORT}/helper ${AUTH_USER && AUTH_PASS ? '(protected)' : '(open)'}`);
+  log(`🚀 Chat API: http://${HOST}:${PORT}/api/chat ${AUTH_USER && AUTH_PASS ? '(protected)' : '(open)'}`);
+  log(`🔍 Web search capability: ENABLED`);
+  
+  // Check existing sessions
+  try {
+    const sessionFiles = fs.readdirSync(SESSIONS_DIR).filter(file => file.endsWith('.json'));
+    log(`💾 Found ${sessionFiles.length} existing sessions`);
+  } catch (error) {
+    log(`❌ Error reading sessions directory: ${error.message}`);
+  }
+});

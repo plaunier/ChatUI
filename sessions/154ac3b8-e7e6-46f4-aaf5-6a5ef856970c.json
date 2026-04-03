@@ -1,0 +1,112 @@
+{
+  "id": "154ac3b8-e7e6-46f4-aaf5-6a5ef856970c",
+  "title": "Coaching Notes",
+  "messages": [
+    {
+      "role": "user",
+      "content": "I need coaching notes that document the conversation I had with a technician. The notes should be 3-4 sentences, single paragraph, in a Me, You, Agree styling.\n\nExample: On 1/8/26, I spoke with Josh after he reported the loss of his company issued drill, which he believes was left on the back of his work truck and fell off in transit. I reiterated the expectation that Josh properly safeguards and accounts for all company equipment assigned to him. Josh acknowledged his lapse in judgment and accepted responsibility for failing to adequately secure the equipment. Josh agreed to exercise greater care in handling company assets to prevent similar incidents in the future.\n\nFor these notes I spoke to Ethan about not doing a power certification on a repeat outage. It is our department policy to be completed on any repeat outage or verify it was already completed previously and then document this in an email.\n\nplease write that up similar to my example and then we can modify if needed afterwards."
+    },
+    {
+      "role": "assistant",
+      "content": "On 1/22/26, I spoke with Ethan regarding his failure to complete a power certification on a repeat outage. I reiterated our department policy that a power certification must be performed on any repeat outage, or the technician must verify that it was already completed previously and document that verification in an email. Ethan acknowledged that he did not follow this procedure and accepted responsibility for the oversight. Ethan agreed to consistently follow the power certification policy on all repeat outages and ensure proper email documentation going forward."
+    },
+    {
+      "role": "user",
+      "content": "i forgot to mention Ethan responce when talking with him. he stated he was unaware of this policy"
+    },
+    {
+      "role": "assistant",
+      "content": "On 1/22/26, I spoke with Ethan regarding his failure to complete a power certification on a repeat outage. I reiterated our department policy that a power certification must be performed on any repeat outage, or the technician must verify that it was already completed previously and document that verification in an email. Ethan stated he was unaware of this policy, and I clarified the expectation to ensure there is no confusion going forward. Ethan acknowledged the requirement and agreed to consistently follow the power certification policy on all repeat outages and ensure proper email documentation."
+    },
+    {
+      "role": "user",
+      "content": "here is my modification, can you combine the last two sentences so ther eis only 1 sentence that say \"going forward\"\nI spoke with Ethan regarding his failure to complete a power certification on a repeat outage. I reiterated our department policy that a power certification must be performed on any repeat outage, or the verify it was completed previously and document this in an email. Ethan stated he was unaware of this policy and he would make sure to check work order history going forward. Ethan acknowledged the requirement and agreed to consistently follow the power cert policy going forward."
+    },
+    {
+      "role": "user",
+      "content": "here is my modification, can you combine the last two sentences so ther eis only 1 sentence that say \"going forward\"\nI spoke with Ethan regarding his failure to complete a power certification on a repeat outage. I reiterated our department policy that a power certification must be performed on any repeat outage, or the verify it was completed previously and document this in an email. Ethan stated he was unaware of this policy and he would make sure to check work order history going forward. Ethan acknowledged the requirement and agreed to consistently follow the power cert policy going forward."
+    },
+    {
+      "role": "assistant",
+      "content": "I spoke with Ethan regarding his failure to complete a power certification on a repeat outage. I reiterated our department policy that a power certification must be performed on any repeat outage, or verify it was completed previously and document this in an email. Ethan stated he was unaware of this policy, and he acknowledged the requirement and agreed to make sure to check work order history and consistently follow the power cert policy going forward."
+    },
+    {
+      "role": "user",
+      "content": "i need coaching notes similar to the format used previously. I talked to Jontrell abotu the following:\n\nObservations:\nNo sick to cover absence.\nUses sick time once accrued.\nPattern of taking sick adjacent to weekend\nDidn’t carry any over. Already out in March\n\nI need to get you on track.\nWe all have family and things pop up."
+    },
+    {
+      "role": "assistant",
+      "content": "On 3/25/26, I spoke with Jontrell about his use of sick time, noting that he currently has no sick time to cover absences and tends to use sick time as soon as it is accrued. I observed a pattern of taking sick days adjacent to weekends and noted that Jontrell didn't carry any sick time over, leading to him being out of time as early as March. I emphasized the importance of getting back on track with managing sick leave effectively. Jontrell acknowledged the situation, and we discussed how everyone has family and unexpected events but stressed the need for better planning to ensure availability of sick leave when truly needed."
+    },
+    {
+      "role": "user",
+      "content": "let me add some more. Jontrell stated he did not have frequent medical issue that would fall under intermitent FMLA. he understood that it may appear like \"abuse\" on paper but had legitimate reasons for each call out. He agreed he woudl try to stack up more sick time in teh future before utalizing it again. \n\nhow to szay this as well?"
+    },
+    {
+      "role": "user",
+      "content": "let me add some more. Jontrell stated he did not have frequent medical issue that would fall under intermitent FMLA. he understood that it may appear like \"abuse\" on paper but had legitimate reasons for each call out. He agreed he woudl try to stack up more sick time in teh future before utalizing it again. \n\nhow to szay this as well?"
+    },
+    {
+      "role": "assistant",
+      "content": "On 3/25/26, I spoke with Jontrell about his use of sick time, noting that he currently has no sick time to cover absences and tends to use sick time as soon as it is accrued. I observed a pattern of taking sick days adjacent to weekends and noted that Jontrell didn't carry any sick time over, leading to him being out of time as early as March. Jontrell stated he did not have frequent medical issues that would qualify for intermittent FMLA and understood that, while it may appear like \"abuse\" on paper, he had legitimate reasons for each call-out. I emphasized the importance of getting back on track with managing sick leave effectively. Jontrell agreed he would try to accumulate more sick time in the future before utilizing it again and acknowledged the need for better planning to ensure availability of sick leave when truly needed."
+    },
+    {
+      "role": "user",
+      "content": "i need coaching notes for Rich in the same format. he took a while to get a jo done, didnt communicate this to ledership, then had poor craftmanship on the work he did do. when asked why it took so ong, he did state he had to reach out and his back pain was bothering him. he understood he should ahve reached out and called supervisor.\n\n•\tPerformance / Craftmanship\no\t6 hours for a single active\no\tNo shrink, short jumpers\no\tNo communication to leadership"
+    },
+    {
+      "role": "assistant",
+      "content": "On 3/26/26, I spoke with Rich about concerns regarding his recent job performance and craftsmanship. It took him 6 hours to complete a single active task, which included issues such as no shrink and short jumpers, and he did not communicate the delays to leadership. When asked about the extended time, Rich explained that he had to reach out for assistance and was experiencing back pain, which affected his work. Rich acknowledged he should have reached out and called his supervisor to inform them of the situation. He agreed to improve communication with leadership and to address any obstacles that may impact his work in the future."
+    },
+    {
+      "role": "user",
+      "content": "i changed it up a bit, how is this:\nOn 3/26/26, Both Paul Launier and I spoke with Rich about concerns regarding his recent job performance and craftsmanship. It took Rich 6 hours to complete a single Line Extender install and he did not communicate the delays to leadership. When quality checking his work I found no shrink and short jumpers. When asked why it took so long, Rich explained that he had to had difficulties reach out away from the ladder to do the splice work and was experiencing back pain. Rich acknowledged he should have reached out and called his supervisor to inform them of the situation. He agreed to improve communication with leadership and to improve his craftmanship in the future."
+    },
+    {
+      "role": "assistant",
+      "content": "Your revised notes are clear and well-structured. Here's a slightly polished version to enhance clarity and flow:\n\nOn 3/26/26, both Paul Launier and I spoke with Rich about concerns regarding his recent job performance and craftsmanship. It took Rich 6 hours to complete a single Line Extender install, and he did not communicate the delays to leadership. During a quality check of his work, I found issues such as no shrink and short jumpers. When asked why it took so long, Rich explained that he had difficulties reaching out from the ladder to perform the splice work and was experiencing back pain. Rich acknowledged that he should have reached out and called his supervisor to inform them of the situation. He agreed to improve communication with leadership and enhance his craftsmanship in the future."
+    },
+    {
+      "role": "user",
+      "content": "ok, another coaching note for Ed Whelan.\n\nBoth Paul Launier and I spoke to Ed about not getting his assigned work completed and then doing other work that was not assigned to him by a supervisor. We also expreced concerns that he left at 8:00am before all the nights work was completed; leaving other techs to finish it without him. HE explained he has child care needs at home and he has to leave by 8:00am every morning. We explained this does not fit with the requirements of the department and he would need to make arrangemnts for the days where he will be required to stay late. Ed understood the need for better communication with leadership and agreed to call a sup in the future\n\nthis doesnt sound great. can you clean it up please."
+    },
+    {
+      "role": "assistant",
+      "content": "Certainly! Here's a revised version of your notes with improved clarity and structure:\n\nOn 3/26/26, both Paul Launier and I spoke with Ed Whelan regarding concerns about his recent work performance. Ed did not complete his assigned tasks and instead worked on tasks that were not assigned to him by a supervisor. We also expressed concerns about him leaving at 8:00 am before all the night's work was completed, which left other technicians to finish the work without his assistance. Ed explained that he has child care needs at home and must leave by 8:00 am each morning. We explained that this schedule does not align with departmental requirements and that he would need to make arrangements on days when he is required to stay late. Ed acknowledged the need for better communication with leadership and agreed to call a supervisor in the future to discuss any scheduling conflicts."
+    },
+    {
+      "role": "user",
+      "content": "iwasnt that he needed to call a sup for scheduling. its that he need to call a sup when he fiishes his assigned tasks so we can assign him new tasks, instead of picking what to do himself"
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you for clarifying. Here's the revised version:\n\nOn 3/26/26, both Paul Launier and I spoke with Ed Whelan regarding concerns about his recent work performance. Ed did not complete his assigned tasks and instead worked on tasks that were not assigned to him by a supervisor. We also expressed concerns about him leaving at 8:00 am before all the night's work was completed, which left other technicians to finish the work without his assistance. Ed explained that he has child care needs at home and must leave by 8:00 am each morning. We explained that this schedule does not align with departmental requirements and that he would need to make arrangements on days when he is required to stay late. Ed acknowledged the need for better communication with leadership and agreed to call a supervisor when he finishes his assigned tasks so that new tasks can be assigned, rather than choosing tasks himself."
+    },
+    {
+      "role": "user",
+      "content": "can you ads somethign to this to state that we told rich that he may need to talk with HR and seek FMLA if his back is going to be a chronic issue and hinder job performance.\n\nOn 3/26/26, both Paul Launier and I spoke with Rich about concerns regarding his recent job performance and craftsmanship. It took Rich 6 hours to complete a single Line Extender install, and he did not communicate the delays to leadership. During a quality check of his work, I found issues such as no shrink and short jumpers. When asked why it took so long, Rich explained that he had difficulties reaching out from the ladder to perform the splice work and was experiencing back pain. Rich acknowledged that he should have reached out and called his supervisor to inform them of the situation. He agreed to improve communication with leadership and enhance his craftsmanship in the future."
+    },
+    {
+      "role": "user",
+      "content": "can you ads somethign to this to state that we told rich that he may need to talk with HR and seek FMLA if his back is going to be a chronic issue and hinder job performance.\n\nOn 3/26/26, both Paul Launier and I spoke with Rich about concerns regarding his recent job performance and craftsmanship. It took Rich 6 hours to complete a single Line Extender install, and he did not communicate the delays to leadership. During a quality check of his work, I found issues such as no shrink and short jumpers. When asked why it took so long, Rich explained that he had difficulties reaching out from the ladder to perform the splice work and was experiencing back pain. Rich acknowledged that he should have reached out and called his supervisor to inform them of the situation. He agreed to improve communication with leadership and enhance his craftsmanship in the future."
+    },
+    {
+      "role": "assistant",
+      "content": "On 3/26/26, both Paul Launier and I spoke with Rich about concerns regarding his recent job performance and craftsmanship. It took Rich 6 hours to complete a single Line Extender install, and he did not communicate the delays to leadership. During a quality check of his work, I found issues such as no shrink and short jumpers. When asked why it took so long, Rich explained that he had difficulties reaching out from the ladder to perform the splice work and was experiencing back pain. We advised Rich that if his back pain is going to be a chronic issue and hinder job performance, he may need to discuss this with HR and consider seeking FMLA. Rich acknowledged that he should have reached out and called his supervisor to inform them of the situation. He agreed to improve communication with leadership and enhance his craftsmanship in the future."
+    },
+    {
+      "role": "user",
+      "content": "i need coaching notes for jontrell in following our previous format. please reword this for me to sound correct for the HR team who might read it. \n\nI drove up on Jontrell tonight at 1:12am while he was on shift and he was a sleep in his truck. I woke him up and he stated he had a long day and didn't get much sleep. I explain that we dont pay employees to sleep and if he is too tired to safely perform his duties he needs to reach out to leadership or push through until lunch and grab a nap while off the clock. He understood this wasn't acceptable behavior and agreed to.. not sure what to add here"
+    },
+    {
+      "role": "user",
+      "content": "i need coaching notes for jontrell in following our previous format. please reword this for me to sound correct for the HR team who might read it. \n\nI drove up on Jontrell tonight at 1:12am while he was on shift and he was a sleep in his truck. I woke him up and he stated he had a long day and didn't get much sleep. I explain that we dont pay employees to sleep and if he is too tired to safely perform his duties he needs to reach out to leadership or push through until lunch and grab a nap while off the clock. He understood this wasn't acceptable behavior and agreed to.. not sure what to add here"
+    },
+    {
+      "role": "assistant",
+      "content": "On 4/2/26, I encountered Jontrell asleep in his truck at 1:12 am while he was on shift. I woke him, and he explained that he had a long day and didn't get much sleep beforehand. I reminded Jontrell that employees are not paid to sleep during work hours and emphasized the importance of staying alert during his shift. I advised him that if he feels too tired to safely perform his duties, he should reach out to leadership for guidance or wait until his scheduled break to rest. Jontrell acknowledged that this behavior was not acceptable and agreed to take steps to ensure he is well-rested before his shifts, and to communicate with leadership if he is too fatigued to work safely."
+    }
+  ],
+  "created": "2026-01-22T12:31:14.520Z",
+  "lastModified": "2026-04-03T05:40:01.801Z"
+}
